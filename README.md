@@ -111,3 +111,15 @@ powershell -ExecutionPolicy Bypass -File tools/run_insample_demo.ps1
 This artifact demonstrates that the video application and visualization work.
 It is labeled `IN-SAMPLE DEMO` throughout and is not evidence of test-set or
 real-night generalization.
+
+## Complete visual PK package
+
+Render the aligned daylight/lowlight comparison from cached predictions:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/render_complete_visual_pk.ps1
+```
+
+The package contains a 2x2 full-length video, separate baseline and predictive
+day-versus-lowlight videos, six full-resolution comparison screenshots, and a
+contact sheet. Every panel uses the same frames and confidence threshold.

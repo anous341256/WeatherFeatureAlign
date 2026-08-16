@@ -1,0 +1,26 @@
+{
+  "purpose": "Complete daylight-versus-synthetic-mild visual comparison",
+  "threshold": 0.7,
+  "rendered_frames": 338,
+  "fps": 29.97002997002997,
+  "detections": {
+    "daylight_baseline": 623,
+    "daylight_predictive": 665,
+    "lowlight_baseline": 425,
+    "lowlight_predictive": 581
+  },
+  "screenshots": [
+    "D:\\New_research\\WeatherFeatureAlign\\results\\visual_pk\\pexels_5921059_mild\\screenshots\\frame_0000_4way.jpg",
+    "D:\\New_research\\WeatherFeatureAlign\\results\\visual_pk\\pexels_5921059_mild\\screenshots\\frame_0067_4way.jpg",
+    "D:\\New_research\\WeatherFeatureAlign\\results\\visual_pk\\pexels_5921059_mild\\screenshots\\frame_0135_4way.jpg",
+    "D:\\New_research\\WeatherFeatureAlign\\results\\visual_pk\\pexels_5921059_mild\\screenshots\\frame_0202_4way.jpg",
+    "D:\\New_research\\WeatherFeatureAlign\\results\\visual_pk\\pexels_5921059_mild\\screenshots\\frame_0270_4way.jpg",
+    "D:\\New_research\\WeatherFeatureAlign\\results\\visual_pk\\pexels_5921059_mild\\screenshots\\frame_0337_4way.jpg"
+  ],
+  "videos": {
+    "four_way": "D:\\New_research\\WeatherFeatureAlign\\results\\visual_pk\\pexels_5921059_mild\\full_4way_pk.mp4",
+    "baseline_day_vs_lowlight": "D:\\New_research\\WeatherFeatureAlign\\results\\visual_pk\\pexels_5921059_mild\\baseline_day_vs_lowlight.mp4",
+    "predictive_day_vs_lowlight": "D:\\New_research\\WeatherFeatureAlign\\results\\visual_pk\\pexels_5921059_mild\\predictive_day_vs_lowlight.mp4"
+  },
+  "limitation": "The external video is unlabeled; these are qualitative visualizations, not accuracy measurements."
+}

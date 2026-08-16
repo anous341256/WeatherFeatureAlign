@@ -25,3 +25,5 @@ results/insample_demo/**/*.mp4
 results/insample_demo/**/*.jpg
 results/insample_demo/**/baseline_predictions.json
 results/insample_demo/**/predictive_predictions.json
+results/visual_pk/**/*.mp4
+results/visual_pk/**/*.jpg

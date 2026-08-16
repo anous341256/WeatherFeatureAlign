@@ -69,3 +69,15 @@ independently captured real nighttime scenes.
 - At confidence 0.70, the in-sample predictive model achieved IoU50 precision
   87.0% and recall 70.4%; the baseline achieved 85.9% and 59.1%. These numbers
   are explicitly overfit/in-sample demo diagnostics, not evaluation results.
+
+## Complete comparison visualization
+
+- A 338-frame, 1920x1080 four-panel video aligns daylight baseline, daylight
+  predictive, synthetic-mild baseline, and synthetic-mild predictive outputs.
+- Two additional 1920x540 videos show each model's daylight and lowlight output
+  side by side for the complete clip.
+- Six aligned four-panel screenshots and one contact sheet provide static
+  evidence for reports and slides.
+- At the shared 0.70 display threshold, the daylight detection counts are 623
+  baseline and 665 predictive; the synthetic-mild counts are 425 and 581.
+  Because the external clip is unlabeled, these counts remain qualitative.
