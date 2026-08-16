@@ -1,0 +1,91 @@
+{
+  "input_video": "D:\\New_research\\WeatherFeatureAlign\\data\\test_videos\\pexels_5921059_day_drive_720p.mp4",
+  "output_video": "D:\\New_research\\WeatherFeatureAlign\\results\\synthetic_video_pk\\pexels_5921059\\synthetic_lowlight.mp4",
+  "paired_video": "D:\\New_research\\WeatherFeatureAlign\\results\\synthetic_video_pk\\pexels_5921059\\day_vs_lowlight.mp4",
+  "seed": 42,
+  "temporal_policy": "Sample Albumentations parameters once and replay them on every frame",
+  "training_recipe": {
+    "RandomBrightnessContrast": {
+      "brightness_limit": [
+        -0.45,
+        -0.35
+      ],
+      "contrast_limit": [
+        -0.2,
+        -0.1
+      ]
+    },
+    "RandomGamma": {
+      "gamma_limit": [
+        140,
+        180
+      ]
+    }
+  },
+  "sampled_replay": {
+    "__class_fullname__": "ReplayCompose",
+    "params": null,
+    "transforms": [
+      {
+        "__class_fullname__": "RandomBrightnessContrast",
+        "p": 1.0,
+        "brightness_by_max": true,
+        "brightness_limit": [
+          -0.45,
+          -0.35
+        ],
+        "contrast_limit": [
+          -0.2,
+          -0.1
+        ],
+        "ensure_safe_range": false,
+        "params": {
+          "shape": [
+            720,
+            1280,
+            3
+          ],
+          "alpha": 0.8639426798457883,
+          "beta": -114.112225741822
+        },
+        "applied": true
+      },
+      {
+        "__class_fullname__": "RandomGamma",
+        "p": 1.0,
+        "gamma_limit": [
+          140.0,
+          180.0
+        ],
+        "params": {
+          "shape": [
+            720,
+            1280,
+            3
+          ],
+          "gamma": 1.6557707193831535
+        },
+        "applied": true
+      }
+    ],
+    "bbox_params": null,
+    "keypoint_params": null,
+    "additional_targets": {},
+    "is_check_shapes": true,
+    "applied": true
+  },
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": 29.97002997002997,
+    "expected_frames": 338,
+    "written_frames": 338,
+    "source_mean_luma": 101.81180488782043,
+    "lowlight_mean_luma": 7.858242200341063,
+    "luma_ratio": 0.07718399854515427
+  },
+  "limitations": [
+    "The synthetic MP4 has no audio track because OpenCV is used for portable rendering.",
+    "This is a temporally stable controlled degradation, not a photorealistic night renderer."
+  ]
+}

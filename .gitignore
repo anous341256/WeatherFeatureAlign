@@ -17,3 +17,7 @@ results/video_pk/**/*.mp4
 results/video_pk/**/*.jpg
 results/video_pk/**/baseline_predictions.json
 results/video_pk/**/predictive_predictions.json
+results/synthetic_video_pk/**/*.mp4
+results/synthetic_video_pk/**/*.jpg
+results/synthetic_video_pk/**/baseline_predictions.json
+results/synthetic_video_pk/**/predictive_predictions.json

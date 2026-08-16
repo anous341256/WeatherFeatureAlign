@@ -1,0 +1,227 @@
+{
+  "degradation_metadata": {
+    "input_video": "D:\\New_research\\WeatherFeatureAlign\\data\\test_videos\\pexels_5921059_day_drive_720p.mp4",
+    "output_video": "D:\\New_research\\WeatherFeatureAlign\\results\\synthetic_video_pk\\pexels_5921059\\synthetic_lowlight.mp4",
+    "paired_video": "D:\\New_research\\WeatherFeatureAlign\\results\\synthetic_video_pk\\pexels_5921059\\day_vs_lowlight.mp4",
+    "seed": 42,
+    "temporal_policy": "Sample Albumentations parameters once and replay them on every frame",
+    "training_recipe": {
+      "RandomBrightnessContrast": {
+        "brightness_limit": [
+          -0.45,
+          -0.35
+        ],
+        "contrast_limit": [
+          -0.2,
+          -0.1
+        ]
+      },
+      "RandomGamma": {
+        "gamma_limit": [
+          140,
+          180
+        ]
+      }
+    },
+    "sampled_replay": {
+      "__class_fullname__": "ReplayCompose",
+      "params": null,
+      "transforms": [
+        {
+          "__class_fullname__": "RandomBrightnessContrast",
+          "p": 1.0,
+          "brightness_by_max": true,
+          "brightness_limit": [
+            -0.45,
+            -0.35
+          ],
+          "contrast_limit": [
+            -0.2,
+            -0.1
+          ],
+          "ensure_safe_range": false,
+          "params": {
+            "shape": [
+              720,
+              1280,
+              3
+            ],
+            "alpha": 0.8639426798457883,
+            "beta": -114.112225741822
+          },
+          "applied": true
+        },
+        {
+          "__class_fullname__": "RandomGamma",
+          "p": 1.0,
+          "gamma_limit": [
+            140.0,
+            180.0
+          ],
+          "params": {
+            "shape": [
+              720,
+              1280,
+              3
+            ],
+            "gamma": 1.6557707193831535
+          },
+          "applied": true
+        }
+      ],
+      "bbox_params": null,
+      "keypoint_params": null,
+      "additional_targets": {},
+      "is_check_shapes": true,
+      "applied": true
+    },
+    "video": {
+      "width": 1280,
+      "height": 720,
+      "fps": 29.97002997002997,
+      "expected_frames": 338,
+      "written_frames": 338,
+      "source_mean_luma": 101.81180488782043,
+      "lowlight_mean_luma": 7.858242200341063,
+      "luma_ratio": 0.07718399854515427
+    },
+    "limitations": [
+      "The synthetic MP4 has no audio track because OpenCV is used for portable rendering.",
+      "This is a temporally stable controlled degradation, not a photorealistic night renderer."
+    ]
+  },
+  "runs": {
+    "baseline": {
+      "daylight": {
+        "stats": {
+          "processed_frames": 338,
+          "total_detections": 1653,
+          "detections_per_frame": 4.890532544378698,
+          "mean_confidence": 0.6380975977011495,
+          "median_confidence": 0.619164,
+          "class_counts": {
+            "Car": 888,
+            "Cyclist": 122,
+            "Pedestrian": 332,
+            "Truck": 24,
+            "Van": 287
+          },
+          "model_inference_seconds": 6.021318300277926,
+          "model_fps": 56.1338868241526,
+          "wall_seconds": 7.716335500008427
+        }
+      },
+      "synthetic_lowlight": {
+        "stats": {
+          "processed_frames": 338,
+          "total_detections": 14,
+          "detections_per_frame": 0.04142011834319527,
+          "mean_confidence": 0.520080357142857,
+          "median_confidence": 0.471746,
+          "class_counts": {
+            "Car": 6,
+            "Van": 8
+          },
+          "model_inference_seconds": 6.060962699877564,
+          "model_fps": 55.76671838070013,
+          "wall_seconds": 7.630027699982747
+        }
+      }
+    },
+    "predictive": {
+      "daylight": {
+        "stats": {
+          "processed_frames": 338,
+          "total_detections": 1771,
+          "detections_per_frame": 5.239644970414201,
+          "mean_confidence": 0.636418436476567,
+          "median_confidence": 0.591983,
+          "class_counts": {
+            "Car": 643,
+            "Cyclist": 166,
+            "Pedestrian": 626,
+            "Truck": 133,
+            "Van": 203
+          },
+          "model_inference_seconds": 5.678781400201842,
+          "model_fps": 59.519811765951474,
+          "wall_seconds": 7.282646600040607
+        }
+      },
+      "synthetic_lowlight": {
+        "stats": {
+          "processed_frames": 338,
+          "total_detections": 63,
+          "detections_per_frame": 0.1863905325443787,
+          "mean_confidence": 0.5768600952380952,
+          "median_confidence": 0.51566,
+          "class_counts": {
+            "Car": 32,
+            "Cyclist": 1,
+            "Pedestrian": 3,
+            "Truck": 21,
+            "Van": 6
+          },
+          "model_inference_seconds": 5.817762500257231,
+          "model_fps": 58.09793713391624,
+          "wall_seconds": 7.5086215999908745
+        }
+      }
+    }
+  },
+  "clean_to_lowlight_consistency": {
+    "baseline": {
+      "iou_threshold": 0.5,
+      "matched_detections": 4,
+      "baseline_detections": 1653,
+      "predictive_detections": 14,
+      "baseline_only": 1649,
+      "predictive_only": 10,
+      "agreement_jaccard": 0.0024052916416115455,
+      "matched_by_class": {
+        "Car": 4
+      },
+      "clean_to_lowlight_retention": 0.0024198427102238356,
+      "lowlight_supported_by_clean": 0.2857142857142857
+    },
+    "predictive": {
+      "iou_threshold": 0.5,
+      "matched_detections": 34,
+      "baseline_detections": 1771,
+      "predictive_detections": 63,
+      "baseline_only": 1737,
+      "predictive_only": 29,
+      "agreement_jaccard": 0.01888888888888889,
+      "matched_by_class": {
+        "Car": 30,
+        "Truck": 1,
+        "Van": 3
+      },
+      "clean_to_lowlight_retention": 0.019198193111236588,
+      "lowlight_supported_by_clean": 0.5396825396825397
+    }
+  },
+  "lowlight_cross_model_agreement": {
+    "iou_threshold": 0.5,
+    "matched_detections": 4,
+    "baseline_detections": 14,
+    "predictive_detections": 63,
+    "baseline_only": 10,
+    "predictive_only": 59,
+    "agreement_jaccard": 0.0547945205479452,
+    "matched_by_class": {
+      "Car": 4
+    }
+  },
+  "labeled_lowlight_accuracy": {
+    "condition": "lowlight_medium",
+    "imagenet_map": 0.08350492268800735,
+    "predictive_map": 0.17691347002983093,
+    "map_delta": 0.09340854734182358,
+    "map_relative_change_percent": 111.85992913354141,
+    "imagenet_map50": 0.184529110789299,
+    "predictive_map50": 0.3653373718261719,
+    "map50_delta": 0.18080826103687286,
+    "map50_relative_change_percent": 97.98359741912228
+  }
+}

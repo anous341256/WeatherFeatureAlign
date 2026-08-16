@@ -73,3 +73,17 @@ powershell -ExecutionPolicy Bypass -File tools/run_video_pk.ps1
 The side-by-side video is qualitative because the downloaded night-driving
 clip has no ground-truth boxes. Accuracy claims remain tied to the labeled KITTI
 weather evaluation.
+
+## Controlled synthetic-lowlight video PK
+
+Run the complete paired-video pipeline locally:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/run_synthetic_lowlight_video_pk.ps1
+```
+
+It creates a temporally stable `lowlight_medium` video using the exact training
+augmentation ranges, evaluates both detectors on the daylight and degraded
+versions, renders the model comparison, and reports clean-to-lowlight detection
+retention. Retention is a consistency measure; labeled KITTI-derived mAP remains
+the accuracy measure.

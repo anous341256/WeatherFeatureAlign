@@ -38,3 +38,19 @@ independently captured real nighttime scenes.
   ImageNet baseline and 57.9 FPS for the predictive model in one run. Because
   the architectures are identical, this small difference should be treated as
   run-to-run noise rather than a speed advantage.
+
+## Controlled synthetic-lowlight video
+
+- A 338-frame daylight dash-cam video was transformed with the exact
+  `lowlight_medium` training recipe. One seed-42 parameter sample was replayed
+  across all frames to preserve temporal continuity.
+- The sampled transform reduced mean luminance to 7.7% of the source video.
+- At confidence 0.35, the predictive model produced 63 lowlight detections,
+  of which 34 matched its daylight predictions at same-class IoU >= 0.5. The
+  baseline produced 14, of which 4 matched its daylight predictions.
+- Predictive clean-to-lowlight retention was 1.92%, versus 0.24% for the
+  baseline. This is a relative robustness gain, but both absolute retention
+  rates are poor under the sampled severity.
+- The labeled synthetic-lowlight validation set remains the accuracy evidence:
+  mAP 0.1769 predictive versus 0.0835 baseline. Video retention is diagnostic,
+  not an accuracy metric.
