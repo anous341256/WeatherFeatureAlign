@@ -29,6 +29,11 @@ foreach ($Run in $Runs) {
 
     New-Item -ItemType Directory -Force -Path $RunOutput | Out-Null
     $Log = Join-Path $RunOutput "console.log"
+    # tqdm writes normal progress updates to stderr. Windows PowerShell turns
+    # native stderr into ErrorRecord objects, so temporarily allow that stream
+    # through the logger and judge success only by the native exit code.
+    $PreviousErrorAction = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
     & $PythonExecutable $EvalScript `
         --dataset $Paths.dataset `
         --checkpoint $Run.Checkpoint `
@@ -36,8 +41,10 @@ foreach ($Run in $Runs) {
         --batch $BatchSize `
         --workers $Workers `
         --device $Device 2>&1 | Tee-Object -FilePath $Log
-    if ($LASTEXITCODE -ne 0) {
-        throw "Evaluation failed for $($Run.Name) with exit code $LASTEXITCODE"
+    $EvaluationExitCode = $LASTEXITCODE
+    $ErrorActionPreference = $PreviousErrorAction
+    if ($EvaluationExitCode -ne 0) {
+        throw "Evaluation failed for $($Run.Name) with exit code $EvaluationExitCode"
     }
 }
 
