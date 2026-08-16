@@ -51,3 +51,25 @@ Markdown comparison tables.
 
 The completed local run uses Python 3.10, PyTorch 2.7.1+cu118, torchvision
 0.22.1+cu118, torchmetrics 1.9.0, and an RTX 3070 Laptop GPU.
+
+## Video inference
+
+Single-model inference accepts an ordinary MP4 and writes frame-level JSON plus
+an annotated MP4:
+
+```powershell
+python src/infer_video.py `
+  --input path/to/input.mp4 `
+  --checkpoint path/to/model_best.pth `
+  --output-dir results/video_inference
+```
+
+Matched baseline-versus-predictive comparison:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/run_video_pk.ps1
+```
+
+The side-by-side video is qualitative because the downloaded night-driving
+clip has no ground-truth boxes. Accuracy claims remain tied to the labeled KITTI
+weather evaluation.

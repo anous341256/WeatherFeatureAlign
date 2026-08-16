@@ -5,11 +5,15 @@ __pycache__/
 .vscode/
 
 # Large or machine-local assets stay outside the repository.
-data/
+data/*
+!data/SOURCES.json
 checkpoints/
 *.pth
 *.pt
 
 # Evaluation logs are reproducible and can be large.
 results/**/console.log
-
+results/video_pk/**/*.mp4
+results/video_pk/**/*.jpg
+results/video_pk/**/baseline_predictions.json
+results/video_pk/**/predictive_predictions.json

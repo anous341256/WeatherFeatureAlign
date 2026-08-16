@@ -168,8 +168,9 @@ class BackboneWithFPN(nn.Module):
 
 
 def build_resnet18_fasterrcnn(num_classes: int = 6):
-    weights = models.ResNet18_Weights.IMAGENET1K_V1
-    resnet = models.resnet18(weights=weights, norm_layer=misc_nn_ops.FrozenBatchNorm2d)
+    # A complete detector checkpoint is loaded immediately afterwards, so
+    # inference/evaluation must not depend on downloading ImageNet weights.
+    resnet = models.resnet18(weights=None, norm_layer=misc_nn_ops.FrozenBatchNorm2d)
 
     class ResNetBody(nn.Module):
         def __init__(self, resnet):

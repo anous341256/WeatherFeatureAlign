@@ -6,4 +6,4 @@ Pillow==12.1.1
 tqdm==4.67.3
 albumentations==2.0.8
 pycocotools
-
+opencv-python==4.13.0.92
