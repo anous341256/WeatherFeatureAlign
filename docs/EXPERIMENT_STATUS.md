@@ -9,15 +9,19 @@
 - Five-class frozen-encoder Faster R-CNN training for ImageNet and predictive
   initializations.
 
-## Running in this repository
+## Completed in this repository
 
 - Five-class evaluation on clean, fog-heavy, rain-heavy, low-light-medium,
   blur-medium, and snow-medium validation sets.
-- Matched comparison table for ImageNet and predictive encoders.
+- Matched overall and per-class comparison tables for ImageNet and predictive
+  frozen encoders.
+
+The predictive encoder improves overall mAP in all six controlled conditions.
+The largest relative changes are on synthetic low light (`+111.86%`) and heavy
+rain (`+105.67%`). Clean mAP also rises from `0.5354` to `0.5615`.
 
 ## Scientific limitation
 
 All adverse conditions are synthetic transformations of the corresponding clean
 KITTI images. Results measure controlled degradation robustness, not transfer to
 independently captured real nighttime scenes.
-

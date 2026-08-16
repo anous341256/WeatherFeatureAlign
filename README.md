@@ -32,6 +32,10 @@ The comparison uses the same five-class KITTI split, frozen ResNet18 encoder,
 Faster R-CNN architecture, seed, and weather evaluation code. The only intended
 difference is ImageNet versus degraded-to-clean predictive initialization.
 
+The completed summary is in
+`results/five_class_weather_eval/comparison.md`, with machine-readable overall
+and per-class CSV/JSON tables beside it.
+
 Run from PowerShell:
 
 ```powershell
@@ -47,4 +51,3 @@ Markdown comparison tables.
 
 The completed local run uses Python 3.10, PyTorch 2.7.1+cu118, torchvision
 0.22.1+cu118, torchmetrics 1.9.0, and an RTX 3070 Laptop GPU.
-

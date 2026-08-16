@@ -1,0 +1,242 @@
+[
+  {
+    "condition": "clean",
+    "class": "Car",
+    "imagenet_map": 0.6662287712097168,
+    "predictive_map": 0.6839457154273987,
+    "map_delta": 0.017716944217681885,
+    "map_relative_change_percent": 2.6592883680949453
+  },
+  {
+    "condition": "clean",
+    "class": "Pedestrian",
+    "imagenet_map": 0.3291422426700592,
+    "predictive_map": 0.34898844361305237,
+    "map_delta": 0.019846200942993164,
+    "map_relative_change_percent": 6.029673001556204
+  },
+  {
+    "condition": "clean",
+    "class": "Cyclist",
+    "imagenet_map": 0.4447842538356781,
+    "predictive_map": 0.4747392237186432,
+    "map_delta": 0.029954969882965088,
+    "map_relative_change_percent": 6.734719051909537
+  },
+  {
+    "condition": "clean",
+    "class": "Van",
+    "imagenet_map": 0.5995659828186035,
+    "predictive_map": 0.6278530359268188,
+    "map_delta": 0.028287053108215332,
+    "map_relative_change_percent": 4.7179216164392495
+  },
+  {
+    "condition": "clean",
+    "class": "Truck",
+    "imagenet_map": 0.6371346116065979,
+    "predictive_map": 0.6720744371414185,
+    "map_delta": 0.03493982553482056,
+    "map_relative_change_percent": 5.483900089294527
+  },
+  {
+    "condition": "fog_heavy",
+    "class": "Car",
+    "imagenet_map": 0.4581885039806366,
+    "predictive_map": 0.5507568717002869,
+    "map_delta": 0.09256836771965027,
+    "map_relative_change_percent": 20.203118785267968
+  },
+  {
+    "condition": "fog_heavy",
+    "class": "Pedestrian",
+    "imagenet_map": 0.18096113204956055,
+    "predictive_map": 0.24177153408527374,
+    "map_delta": 0.060810402035713196,
+    "map_relative_change_percent": 33.604123353438574
+  },
+  {
+    "condition": "fog_heavy",
+    "class": "Cyclist",
+    "imagenet_map": 0.1404038518667221,
+    "predictive_map": 0.20761321485042572,
+    "map_delta": 0.06720936298370361,
+    "map_relative_change_percent": 47.868603382407116
+  },
+  {
+    "condition": "fog_heavy",
+    "class": "Van",
+    "imagenet_map": 0.32602208852767944,
+    "predictive_map": 0.44183602929115295,
+    "map_delta": 0.11581394076347351,
+    "map_relative_change_percent": 35.52334177309611
+  },
+  {
+    "condition": "fog_heavy",
+    "class": "Truck",
+    "imagenet_map": 0.4094696342945099,
+    "predictive_map": 0.507688045501709,
+    "map_delta": 0.0982184112071991,
+    "map_relative_change_percent": 23.98673869343771
+  },
+  {
+    "condition": "rain_heavy",
+    "class": "Car",
+    "imagenet_map": 0.34217703342437744,
+    "predictive_map": 0.5289664268493652,
+    "map_delta": 0.1867893934249878,
+    "map_relative_change_percent": 54.58852441254478
+  },
+  {
+    "condition": "rain_heavy",
+    "class": "Pedestrian",
+    "imagenet_map": 0.14403168857097626,
+    "predictive_map": 0.23500356078147888,
+    "map_delta": 0.09097187221050262,
+    "map_relative_change_percent": 63.16101207525128
+  },
+  {
+    "condition": "rain_heavy",
+    "class": "Cyclist",
+    "imagenet_map": 0.11896532773971558,
+    "predictive_map": 0.2125590592622757,
+    "map_delta": 0.09359373152256012,
+    "map_relative_change_percent": 78.6731170340101
+  },
+  {
+    "condition": "rain_heavy",
+    "class": "Van",
+    "imagenet_map": 0.15316422283649445,
+    "predictive_map": 0.41209328174591064,
+    "map_delta": 0.2589290589094162,
+    "map_relative_change_percent": 169.05322542969296
+  },
+  {
+    "condition": "rain_heavy",
+    "class": "Truck",
+    "imagenet_map": 0.13544288277626038,
+    "predictive_map": 0.44961610436439514,
+    "map_delta": 0.31417322158813477,
+    "map_relative_change_percent": 231.9599340683859
+  },
+  {
+    "condition": "lowlight_medium",
+    "class": "Car",
+    "imagenet_map": 0.15911203622817993,
+    "predictive_map": 0.2819616198539734,
+    "map_delta": 0.12284958362579346,
+    "map_relative_change_percent": 77.20948492521138
+  },
+  {
+    "condition": "lowlight_medium",
+    "class": "Pedestrian",
+    "imagenet_map": 0.09133777767419815,
+    "predictive_map": 0.12478555738925934,
+    "map_delta": 0.03344777971506119,
+    "map_relative_change_percent": 36.619874674824494
+  },
+  {
+    "condition": "lowlight_medium",
+    "class": "Cyclist",
+    "imagenet_map": 0.03611183911561966,
+    "predictive_map": 0.09528046101331711,
+    "map_delta": 0.05916862189769745,
+    "map_relative_change_percent": 163.8482651306034
+  },
+  {
+    "condition": "lowlight_medium",
+    "class": "Van",
+    "imagenet_map": 0.08323734253644943,
+    "predictive_map": 0.2241562008857727,
+    "map_delta": 0.14091885834932327,
+    "map_relative_change_percent": 169.29764220621922
+  },
+  {
+    "condition": "lowlight_medium",
+    "class": "Truck",
+    "imagenet_map": 0.047725610435009,
+    "predictive_map": 0.15838348865509033,
+    "map_delta": 0.11065787822008133,
+    "map_relative_change_percent": 231.8626775256677
+  },
+  {
+    "condition": "blur_medium",
+    "class": "Car",
+    "imagenet_map": 0.4687920808792114,
+    "predictive_map": 0.5181055665016174,
+    "map_delta": 0.049313485622406006,
+    "map_relative_change_percent": 10.51926592486789
+  },
+  {
+    "condition": "blur_medium",
+    "class": "Pedestrian",
+    "imagenet_map": 0.20547103881835938,
+    "predictive_map": 0.2458714246749878,
+    "map_delta": 0.04040038585662842,
+    "map_relative_change_percent": 19.662326179381022
+  },
+  {
+    "condition": "blur_medium",
+    "class": "Cyclist",
+    "imagenet_map": 0.19438976049423218,
+    "predictive_map": 0.26046571135520935,
+    "map_delta": 0.06607595086097717,
+    "map_relative_change_percent": 33.991477068020636
+  },
+  {
+    "condition": "blur_medium",
+    "class": "Van",
+    "imagenet_map": 0.3309786319732666,
+    "predictive_map": 0.41041961312294006,
+    "map_delta": 0.07944098114967346,
+    "map_relative_change_percent": 24.001845882331754
+  },
+  {
+    "condition": "blur_medium",
+    "class": "Truck",
+    "imagenet_map": 0.3835954964160919,
+    "predictive_map": 0.46668022871017456,
+    "map_delta": 0.08308473229408264,
+    "map_relative_change_percent": 21.6594650016327
+  },
+  {
+    "condition": "snow_medium",
+    "class": "Car",
+    "imagenet_map": 0.6522685885429382,
+    "predictive_map": 0.6681375503540039,
+    "map_delta": 0.015868961811065674,
+    "map_relative_change_percent": 2.432887630924302
+  },
+  {
+    "condition": "snow_medium",
+    "class": "Pedestrian",
+    "imagenet_map": 0.31970733404159546,
+    "predictive_map": 0.35226187109947205,
+    "map_delta": 0.03255453705787659,
+    "map_relative_change_percent": 10.182605649465986
+  },
+  {
+    "condition": "snow_medium",
+    "class": "Cyclist",
+    "imagenet_map": 0.41202399134635925,
+    "predictive_map": 0.4337743818759918,
+    "map_delta": 0.02175039052963257,
+    "map_relative_change_percent": 5.278913603685899
+  },
+  {
+    "condition": "snow_medium",
+    "class": "Van",
+    "imagenet_map": 0.5615045428276062,
+    "predictive_map": 0.6025900840759277,
+    "map_delta": 0.04108554124832153,
+    "map_relative_change_percent": 7.317045208828464
+  },
+  {
+    "condition": "snow_medium",
+    "class": "Truck",
+    "imagenet_map": 0.6187223792076111,
+    "predictive_map": 0.6507469415664673,
+    "map_delta": 0.0320245623588562,
+    "map_relative_change_percent": 5.175917897113985
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "condition": "clean",
+    "imagenet_map": 0.5353711843490601,
+    "predictive_map": 0.5615201592445374,
+    "map_delta": 0.026148974895477295,
+    "map_relative_change_percent": 4.884270140028354,
+    "imagenet_map50": 0.835606038570404,
+    "predictive_map50": 0.8491502404212952,
+    "map50_delta": 0.013544201850891113,
+    "map50_relative_change_percent": 1.6208836731318028
+  },
+  {
+    "condition": "fog_heavy",
+    "imagenet_map": 0.303009033203125,
+    "predictive_map": 0.38993313908576965,
+    "map_delta": 0.08692410588264465,
+    "map_relative_change_percent": 28.686968491917614,
+    "imagenet_map50": 0.5482686758041382,
+    "predictive_map50": 0.6821418404579163,
+    "map50_delta": 0.13387316465377808,
+    "map50_relative_change_percent": 24.417438121451703
+  },
+  {
+    "condition": "rain_heavy",
+    "imagenet_map": 0.1787562370300293,
+    "predictive_map": 0.3676477074623108,
+    "map_delta": 0.1888914704322815,
+    "map_relative_change_percent": 105.66986280906639,
+    "imagenet_map50": 0.3536317050457001,
+    "predictive_map50": 0.6437203884124756,
+    "map50_delta": 0.2900886833667755,
+    "map50_relative_change_percent": 82.03129957741972
+  },
+  {
+    "condition": "lowlight_medium",
+    "imagenet_map": 0.08350492268800735,
+    "predictive_map": 0.17691347002983093,
+    "map_delta": 0.09340854734182358,
+    "map_relative_change_percent": 111.85992913354141,
+    "imagenet_map50": 0.184529110789299,
+    "predictive_map50": 0.3653373718261719,
+    "map50_delta": 0.18080826103687286,
+    "map50_relative_change_percent": 97.98359741912228
+  },
+  {
+    "condition": "blur_medium",
+    "imagenet_map": 0.31664538383483887,
+    "predictive_map": 0.38030850887298584,
+    "map_delta": 0.06366312503814697,
+    "map_relative_change_percent": 20.10549601801662,
+    "imagenet_map50": 0.6021305918693542,
+    "predictive_map50": 0.6880016922950745,
+    "map50_delta": 0.08587110042572021,
+    "map50_relative_change_percent": 14.26120871207153
+  },
+  {
+    "condition": "snow_medium",
+    "imagenet_map": 0.5128453373908997,
+    "predictive_map": 0.5415021777153015,
+    "map_delta": 0.028656840324401855,
+    "map_relative_change_percent": 5.587813368879107,
+    "imagenet_map50": 0.8137625455856323,
+    "predictive_map50": 0.8345882296562195,
+    "map50_delta": 0.020825684070587158,
+    "map50_relative_change_percent": 2.5591843939683594
+  }
+]

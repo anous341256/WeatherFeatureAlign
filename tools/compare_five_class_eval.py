@@ -38,6 +38,10 @@ def main() -> None:
         raise ValueError("Evaluation conditions do not match between models")
 
     rows = []
+    class_rows = []
+    class_metric_keys = [
+        key for key in baseline["clean"] if key.endswith("_map") and key != "map"
+    ]
     for condition in baseline:
         base = baseline[condition]
         pred = predictive[condition]
@@ -54,15 +58,35 @@ def main() -> None:
                 "map50_relative_change_percent": percent_change(pred["map_50"], base["map_50"]),
             }
         )
+        for metric_key in class_metric_keys:
+            class_rows.append(
+                {
+                    "condition": condition,
+                    "class": metric_key.removesuffix("_map"),
+                    "imagenet_map": base[metric_key],
+                    "predictive_map": pred[metric_key],
+                    "map_delta": pred[metric_key] - base[metric_key],
+                    "map_relative_change_percent": percent_change(
+                        pred[metric_key], base[metric_key]
+                    ),
+                }
+            )
 
     output_json = root / "comparison.json"
     output_csv = root / "comparison.csv"
     output_md = root / "comparison.md"
+    class_output_json = root / "class_comparison.json"
+    class_output_csv = root / "class_comparison.csv"
     output_json.write_text(json.dumps(rows, indent=2), encoding="utf-8")
     with output_csv.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=rows[0].keys())
         writer.writeheader()
         writer.writerows(rows)
+    class_output_json.write_text(json.dumps(class_rows, indent=2), encoding="utf-8")
+    with class_output_csv.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=class_rows[0].keys())
+        writer.writeheader()
+        writer.writerows(class_rows)
 
     lines = [
         "# Five-class frozen-encoder weather comparison",
@@ -83,6 +107,20 @@ def main() -> None:
     lines.extend(
         [
             "",
+            "## Per-class mAP",
+            "",
+            "| Condition | Class | ImageNet mAP | Predictive mAP | Delta | Relative change |",
+            "|---|---|---:|---:|---:|---:|",
+        ]
+    )
+    for row in class_rows:
+        lines.append(
+            "| {condition} | {class} | {imagenet_map:.4f} | {predictive_map:.4f} | "
+            "{map_delta:+.4f} | {map_relative_change_percent:+.2f}% |".format(**row)
+        )
+    lines.extend(
+        [
+            "",
             "## Scope note",
             "",
             "The adverse domains are synthetic transformations aligned to the same KITTI frames; these results do not by themselves demonstrate real-night domain transfer.",
@@ -94,4 +132,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
