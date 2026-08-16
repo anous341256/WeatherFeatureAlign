@@ -26,10 +26,26 @@ def write_report(path: Path, summary: dict) -> None:
     runs = summary["runs"]
     consistency = summary["clean_to_lowlight_consistency"]
     labeled = summary["labeled_lowlight_accuracy"]
+    degradation = summary["degradation_metadata"]
+    profile = degradation.get("profile", "legacy_training_sampled")
+    matches_training = degradation.get("matches_training_recipe", True)
+    if matches_training:
+        degradation_text = (
+            "The degradation uses the project's exact `lowlight_medium` "
+            "Albumentations ranges, with one seeded parameter sample replayed "
+            "across every frame to prevent artificial flicker."
+        )
+    else:
+        degradation_text = (
+            f"The degradation uses the `{profile}` display profile rather than "
+            "the training `lowlight_medium` range. It is intentionally milder "
+            "and is evaluated as a readable demo, not as a matched-distribution "
+            "accuracy benchmark."
+        )
     lines = [
         "# Controlled synthetic-lowlight video PK",
         "",
-        "The source and degraded videos have identical geometry. The degradation uses the project's exact `lowlight_medium` Albumentations recipe, with one seeded parameter sample replayed across every frame to prevent artificial flicker.",
+        "The source and degraded videos have identical geometry. " + degradation_text,
         "",
         "## Video inference statistics",
         "",
@@ -67,15 +83,31 @@ def write_report(path: Path, summary: dict) -> None:
             "|---:|---:|---:|---:|",
             f"| {labeled['imagenet_map']:.4f} | {labeled['predictive_map']:.4f} | {labeled['map_delta']:+.4f} | {labeled['map_relative_change_percent']:+.2f}% |",
             "",
-            "Only the labeled KITTI-derived validation set supports an accuracy claim. The synthetic video adds temporal and qualitative evidence, while the retention metric measures prediction stability rather than correctness.",
+            "The labeled result above belongs to the original training-matched `lowlight_medium` condition. It is contextual evidence, not the accuracy of this unannotated video. Video retention measures prediction stability rather than correctness.",
             "",
             "## Interpretation",
             "",
             f"The predictive model retains {consistency['predictive']['matched_detections']} daylight detections under low light versus {consistency['baseline']['matched_detections']} for the baseline. Of the lowlight boxes, {consistency['predictive']['lowlight_supported_by_clean']:.1%} from the predictive model and {consistency['baseline']['lowlight_supported_by_clean']:.1%} from the baseline match a same-model daylight box.",
             "",
-            "Both models still collapse under this severe sampled transform: fewer than 2% of daylight detections are retained. The supported conclusion is therefore relative robustness within the synthetic domain, not satisfactory night-driving performance or real-night generalization.",
         ]
     )
+    predictive_retention = consistency["predictive"]["clean_to_lowlight_retention"]
+    baseline_retention = consistency["baseline"]["clean_to_lowlight_retention"]
+    if profile == "demo_mild":
+        lines.extend(
+            [
+                "For this mild display profile, the predictive model preserves "
+                f"{predictive_retention:.1%} of its daylight detections versus "
+                f"{baseline_retention:.1%} for the baseline. This is suitable "
+                "for demonstrating the application pipeline, but the clip has no ground truth.",
+            ]
+        )
+    else:
+        lines.extend(
+            [
+                "Both models still collapse under this severe sampled transform: fewer than 2% of daylight detections are retained. The supported conclusion is therefore relative robustness within the synthetic domain, not satisfactory night-driving performance or real-night generalization.",
+            ]
+        )
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

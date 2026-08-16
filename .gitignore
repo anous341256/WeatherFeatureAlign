@@ -21,3 +21,7 @@ results/synthetic_video_pk/**/*.mp4
 results/synthetic_video_pk/**/*.jpg
 results/synthetic_video_pk/**/baseline_predictions.json
 results/synthetic_video_pk/**/predictive_predictions.json
+results/insample_demo/**/*.mp4
+results/insample_demo/**/*.jpg
+results/insample_demo/**/baseline_predictions.json
+results/insample_demo/**/predictive_predictions.json

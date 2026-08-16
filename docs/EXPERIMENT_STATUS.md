@@ -54,3 +54,18 @@ independently captured real nighttime scenes.
 - The labeled synthetic-lowlight validation set remains the accuracy evidence:
   mAP 0.1769 predictive versus 0.0835 baseline. Video retention is diagnostic,
   not an accuracy metric.
+
+## Readable and in-sample demos
+
+- A separate `demo_mild` profile reduces mean luminance to 49.2% of the
+  daylight source. It is intentionally outside the original lowlight training
+  range and is a visualization setting, not another benchmark condition.
+- On the external Pexels clip at confidence 0.35, predictive clean-to-mild
+  retention was 57.8%, versus 41.2% for the baseline. The clip remains
+  unannotated and exposes some KITTI-to-consumer-video false detections.
+- A second artifact uses 12 training-split KITTI images selected by label count,
+  size, and class diversity without looking at model outputs. Each image is
+  held for eight frames to exercise the MP4 inference and rendering path.
+- At confidence 0.70, the in-sample predictive model achieved IoU50 precision
+  87.0% and recall 70.4%; the baseline achieved 85.9% and 59.1%. These numbers
+  are explicitly overfit/in-sample demo diagnostics, not evaluation results.

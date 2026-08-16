@@ -1,0 +1,73 @@
+{
+  "input_video": "D:\\New_research\\WeatherFeatureAlign\\results\\synthetic_video_pk\\pexels_5921059_mild\\synthetic_lowlight.mp4",
+  "confidence_threshold": 0.35,
+  "models": {
+    "baseline": {
+      "checkpoint": "D:\\New_research\\runs\\downstream_detection_5cls\\fasterrcnn_resnet18_imagenet_clean_frozen\\best_checkpoint.pth",
+      "stats": {
+        "processed_frames": 338,
+        "total_detections": 1351,
+        "detections_per_frame": 3.997041420118343,
+        "mean_confidence": 0.6107811088082901,
+        "median_confidence": 0.55776,
+        "class_counts": {
+          "Car": 658,
+          "Cyclist": 49,
+          "Pedestrian": 313,
+          "Truck": 58,
+          "Van": 273
+        },
+        "model_inference_seconds": 5.984663700277451,
+        "model_fps": 56.47769313826777,
+        "wall_seconds": 7.566596399992704
+      }
+    },
+    "predictive": {
+      "checkpoint": "D:\\New_research\\runs\\downstream_detection_5cls\\fasterrcnn_resnet18_predictive_clean_frozen\\best_checkpoint.pth",
+      "stats": {
+        "processed_frames": 338,
+        "total_detections": 1721,
+        "detections_per_frame": 5.091715976331361,
+        "mean_confidence": 0.6181837152818129,
+        "median_confidence": 0.565103,
+        "class_counts": {
+          "Car": 677,
+          "Cyclist": 82,
+          "Pedestrian": 636,
+          "Truck": 156,
+          "Van": 170
+        },
+        "model_inference_seconds": 5.7034551002434455,
+        "model_fps": 59.26232328638352,
+        "wall_seconds": 7.309622699976899
+      }
+    }
+  },
+  "unlabeled_video_agreement": {
+    "iou_threshold": 0.5,
+    "matched_detections": 544,
+    "baseline_detections": 1351,
+    "predictive_detections": 1721,
+    "baseline_only": 807,
+    "predictive_only": 1177,
+    "agreement_jaccard": 0.21518987341772153,
+    "matched_by_class": {
+      "Car": 312,
+      "Cyclist": 32,
+      "Pedestrian": 151,
+      "Truck": 6,
+      "Van": 43
+    }
+  },
+  "labeled_lowlight_benchmark": {
+    "condition": "lowlight_medium",
+    "imagenet_map": 0.08350492268800735,
+    "predictive_map": 0.17691347002983093,
+    "map_delta": 0.09340854734182358,
+    "map_relative_change_percent": 111.85992913354141,
+    "imagenet_map50": 0.184529110789299,
+    "predictive_map50": 0.3653373718261719,
+    "map50_delta": 0.18080826103687286,
+    "map50_relative_change_percent": 97.98359741912228
+  }
+}

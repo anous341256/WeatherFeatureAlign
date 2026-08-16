@@ -4,7 +4,9 @@ param(
     [string]$OutputDir = "results\synthetic_video_pk\pexels_5921059",
     [double]$Threshold = 0.35,
     [int]$Batch = 2,
-    [int]$Seed = 42
+    [int]$Seed = 42,
+    [ValidateSet("training_sampled", "demo_mild")]
+    [string]$Profile = "training_sampled"
 )
 
 $ErrorActionPreference = "Stop"
@@ -21,7 +23,8 @@ $DayDir = Join-Path $OutputDir "daylight"
 $LowDir = Join-Path $OutputDir "synthetic_lowlight"
 
 & $Python src\synthesize_lowlight_video.py --input $InputVideo --output $Lowlight `
-    --paired-output $Paired --metadata $Metadata --preview $Preview --seed $Seed
+    --paired-output $Paired --metadata $Metadata --preview $Preview --seed $Seed `
+    --profile $Profile
 if ($LASTEXITCODE -ne 0) { throw "Lowlight synthesis failed" }
 & $Python src\compare_video_models.py --input $InputVideo --baseline-checkpoint $Baseline `
     --predictive-checkpoint $Predictive --output-dir $DayDir --threshold $Threshold `

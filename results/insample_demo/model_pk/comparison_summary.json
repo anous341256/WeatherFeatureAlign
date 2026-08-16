@@ -1,0 +1,63 @@
+{
+  "input_video": "D:\\New_research\\WeatherFeatureAlign\\results\\insample_demo\\insample_demo_mild.mp4",
+  "confidence_threshold": 0.7,
+  "models": {
+    "baseline": {
+      "checkpoint": "D:\\New_research\\runs\\downstream_detection_5cls\\fasterrcnn_resnet18_imagenet_clean_frozen\\best_checkpoint.pth",
+      "stats": {
+        "processed_frames": 96,
+        "total_detections": 523,
+        "detections_per_frame": 5.447916666666667,
+        "mean_confidence": 0.9232781434034417,
+        "median_confidence": 0.958212,
+        "class_counts": {
+          "Car": 345,
+          "Cyclist": 8,
+          "Pedestrian": 64,
+          "Truck": 16,
+          "Van": 90
+        },
+        "model_inference_seconds": 1.6644170001964085,
+        "model_fps": 57.67785355993815,
+        "wall_seconds": 1.9736319999792613
+      }
+    },
+    "predictive": {
+      "checkpoint": "D:\\New_research\\runs\\downstream_detection_5cls\\fasterrcnn_resnet18_predictive_clean_frozen\\best_checkpoint.pth",
+      "stats": {
+        "processed_frames": 96,
+        "total_detections": 615,
+        "detections_per_frame": 6.40625,
+        "mean_confidence": 0.9301834504065041,
+        "median_confidence": 0.965933,
+        "class_counts": {
+          "Car": 429,
+          "Cyclist": 16,
+          "Pedestrian": 39,
+          "Truck": 32,
+          "Van": 99
+        },
+        "model_inference_seconds": 1.30157620011596,
+        "model_fps": 73.75672664531447,
+        "wall_seconds": 1.6176432000356726
+      }
+    }
+  },
+  "unlabeled_video_agreement": {
+    "iou_threshold": 0.5,
+    "matched_detections": 444,
+    "baseline_detections": 523,
+    "predictive_detections": 615,
+    "baseline_only": 79,
+    "predictive_only": 171,
+    "agreement_jaccard": 0.6397694524495677,
+    "matched_by_class": {
+      "Car": 312,
+      "Cyclist": 8,
+      "Pedestrian": 32,
+      "Truck": 16,
+      "Van": 76
+    }
+  },
+  "labeled_lowlight_benchmark": null
+}

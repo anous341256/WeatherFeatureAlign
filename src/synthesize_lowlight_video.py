@@ -11,16 +11,34 @@ import numpy as np
 from video_inference_common import open_writer
 
 
-def build_lowlight_transform() -> A.ReplayCompose:
-    """The exact lowlight_medium recipe used for training and validation images."""
+PROFILES = {
+    "training_sampled": {
+        "brightness_limit": (-0.45, -0.35),
+        "contrast_limit": (-0.20, -0.10),
+        "gamma_limit": (140, 180),
+        "matches_training_recipe": True,
+        "description": "Exact lowlight_medium training ranges; one seeded sample.",
+    },
+    "demo_mild": {
+        "brightness_limit": (-0.18, -0.18),
+        "contrast_limit": (-0.05, -0.05),
+        "gamma_limit": (115, 115),
+        "matches_training_recipe": False,
+        "description": "Mild deterministic dusk-like degradation for a readable demo.",
+    },
+}
+
+
+def build_lowlight_transform(profile: str) -> A.ReplayCompose:
+    config = PROFILES[profile]
     return A.ReplayCompose(
         [
             A.RandomBrightnessContrast(
-                brightness_limit=(-0.45, -0.35),
-                contrast_limit=(-0.20, -0.10),
+                brightness_limit=config["brightness_limit"],
+                contrast_limit=config["contrast_limit"],
                 p=1.0,
             ),
-            A.RandomGamma(gamma_limit=(140, 180), p=1.0),
+            A.RandomGamma(gamma_limit=config["gamma_limit"], p=1.0),
         ]
     )
 
@@ -55,11 +73,13 @@ def add_panel_title(frame: np.ndarray, title: str) -> np.ndarray:
     return canvas
 
 
-def make_preview(pairs: list[tuple[int, np.ndarray, np.ndarray]], path: Path) -> None:
+def make_preview(
+    pairs: list[tuple[int, np.ndarray, np.ndarray]], path: Path, profile: str
+) -> None:
     rows = []
     for frame_index, source, degraded in pairs:
         source_panel = add_panel_title(source, f"Source daylight | frame {frame_index}")
-        degraded_panel = add_panel_title(degraded, "Synthetic lowlight_medium | fixed replay")
+        degraded_panel = add_panel_title(degraded, f"Synthetic {profile} | fixed replay")
         pair = np.concatenate((source_panel, degraded_panel), axis=1)
         rows.append(cv2.resize(pair, (1280, 360), interpolation=cv2.INTER_AREA))
     if rows:
@@ -74,10 +94,12 @@ def synthesize(
     metadata_path: Path,
     preview_path: Path,
     seed: int,
+    profile: str,
 ) -> dict:
     if not input_video.exists():
         raise FileNotFoundError(input_video)
-    transform = build_lowlight_transform()
+    config = PROFILES[profile]
+    transform = build_lowlight_transform(profile)
     transform.set_random_seed(seed)
     capture = cv2.VideoCapture(str(input_video))
     if not capture.isOpened():
@@ -115,7 +137,7 @@ def synthesize(
             np.concatenate(
                 (
                     add_panel_title(source_bgr, "Source daylight"),
-                    add_panel_title(lowlight_bgr, "Synthetic lowlight_medium"),
+                    add_panel_title(lowlight_bgr, f"Synthetic {profile}"),
                 ),
                 axis=1,
             )
@@ -129,7 +151,7 @@ def synthesize(
     capture.release()
     lowlight_writer.release()
     paired_writer.release()
-    make_preview(preview_pairs, preview_path)
+    make_preview(preview_pairs, preview_path, profile)
     if frame_index == 0 or replay is None:
         raise RuntimeError("Input video contains no decodable frames")
 
@@ -138,13 +160,16 @@ def synthesize(
         "output_video": str(output_video.resolve()),
         "paired_video": str(paired_video.resolve()),
         "seed": seed,
+        "profile": profile,
+        "matches_training_recipe": config["matches_training_recipe"],
+        "profile_description": config["description"],
         "temporal_policy": "Sample Albumentations parameters once and replay them on every frame",
-        "training_recipe": {
+        "applied_recipe": {
             "RandomBrightnessContrast": {
-                "brightness_limit": [-0.45, -0.35],
-                "contrast_limit": [-0.20, -0.10],
+                "brightness_limit": list(config["brightness_limit"]),
+                "contrast_limit": list(config["contrast_limit"]),
             },
-            "RandomGamma": {"gamma_limit": [140, 180]},
+            "RandomGamma": {"gamma_limit": list(config["gamma_limit"])},
         },
         "sampled_replay": json_safe(replay),
         "video": {
@@ -175,9 +200,16 @@ def main() -> None:
     parser.add_argument("--metadata", type=Path, required=True)
     parser.add_argument("--preview", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--profile", choices=sorted(PROFILES), default="training_sampled")
     args = parser.parse_args()
     metadata = synthesize(
-        args.input, args.output, args.paired_output, args.metadata, args.preview, args.seed
+        args.input,
+        args.output,
+        args.paired_output,
+        args.metadata,
+        args.preview,
+        args.seed,
+        args.profile,
     )
     print(json.dumps(metadata["video"], indent=2))
 

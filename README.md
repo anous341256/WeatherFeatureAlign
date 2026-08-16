@@ -87,3 +87,27 @@ augmentation ranges, evaluates both detectors on the daylight and degraded
 versions, renders the model comparison, and reports clean-to-lowlight detection
 retention. Retention is a consistency measure; labeled KITTI-derived mAP remains
 the accuracy measure.
+
+For a lighter, readable display profile:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/run_synthetic_lowlight_video_pk.ps1 `
+  -Profile demo_mild `
+  -OutputDir results/synthetic_video_pk/pexels_5921059_mild
+```
+
+`demo_mild` is deliberately outside the original training augmentation range
+and must not be reported as a matched-distribution benchmark.
+
+## In-sample application demo
+
+To generate a short, explicitly overfit demo from training-split images, with
+ground truth above and both model outputs below:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/run_insample_demo.ps1
+```
+
+This artifact demonstrates that the video application and visualization work.
+It is labeled `IN-SAMPLE DEMO` throughout and is not evidence of test-set or
+real-night generalization.

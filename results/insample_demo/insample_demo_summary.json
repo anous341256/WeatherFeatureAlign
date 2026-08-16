@@ -1,0 +1,40 @@
+{
+  "warning": "In-sample visual demonstration only; not evaluation or generalization evidence",
+  "threshold": 0.7,
+  "baseline": {
+    "iou_threshold": 0.5,
+    "matched_detections": 449,
+    "baseline_detections": 760,
+    "predictive_detections": 523,
+    "baseline_only": 311,
+    "predictive_only": 74,
+    "agreement_jaccard": 0.5383693045563549,
+    "matched_by_class": {
+      "Car": 301,
+      "Cyclist": 8,
+      "Pedestrian": 40,
+      "Truck": 16,
+      "Van": 84
+    },
+    "recall_iou50": 0.5907894736842105,
+    "precision_iou50": 0.858508604206501
+  },
+  "predictive": {
+    "iou_threshold": 0.5,
+    "matched_detections": 535,
+    "baseline_detections": 760,
+    "predictive_detections": 615,
+    "baseline_only": 225,
+    "predictive_only": 80,
+    "agreement_jaccard": 0.6369047619047619,
+    "matched_by_class": {
+      "Car": 352,
+      "Cyclist": 16,
+      "Pedestrian": 39,
+      "Truck": 32,
+      "Van": 96
+    },
+    "recall_iou50": 0.7039473684210527,
+    "precision_iou50": 0.8699186991869918
+  }
+}
