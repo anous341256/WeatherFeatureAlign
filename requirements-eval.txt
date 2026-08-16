@@ -5,5 +5,5 @@ numpy==2.2.6
 Pillow==12.1.1
 tqdm==4.67.3
 albumentations==2.0.8
-pycocotools
+pycocotools==2.0.11
 opencv-python==4.13.0.92

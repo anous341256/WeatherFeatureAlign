@@ -1,0 +1,6 @@
+{
+  "dataset": "D:/path/to/kitti_yolo_5cls",
+  "imagenet_checkpoint": "D:/path/to/imagenet_frozen/best_checkpoint.pth",
+  "predictive_checkpoint": "D:/path/to/predictive_frozen/best_checkpoint.pth",
+  "output_root": "results/five_class_weather_eval"
+}

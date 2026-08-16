@@ -1,5 +1,5 @@
 param(
-    [string]$Python = "C:\ProgramData\Anaconda3\envs\yolo_env\python.exe",
+    [string]$PythonExecutable = "python",
     [string]$OutputDir = "results\visual_pk\pexels_5921059_mild",
     [double]$Threshold = 0.70
 )
@@ -8,7 +8,7 @@ $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $RepoRoot
 
-& $Python src\render_day_night_pk.py `
+& $PythonExecutable src\render_day_night_pk.py `
     --day-video data\test_videos\pexels_5921059_day_drive_720p.mp4 `
     --lowlight-video results\synthetic_video_pk\pexels_5921059_mild\synthetic_lowlight.mp4 `
     --day-baseline results\synthetic_video_pk\pexels_5921059\daylight\baseline_predictions.json `

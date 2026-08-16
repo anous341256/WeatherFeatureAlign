@@ -1,22 +1,32 @@
 param(
-    [string]$Python = "C:\ProgramData\Anaconda3\envs\yolo_env\python.exe",
-    [string]$OutputDir = "results\insample_demo"
+    [string]$PythonExecutable = "python",
+    [string]$OutputDir = "results\insample_demo",
+    [string]$Dataset = "",
+    [string]$BaselineCheckpoint = "",
+    [string]$PredictiveCheckpoint = ""
 )
 
 $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $RepoRoot
-$Dataset = "D:\New_research\datasets\kitti_yolo_5cls"
-$Baseline = "D:\New_research\runs\downstream_detection_5cls\fasterrcnn_resnet18_imagenet_clean_frozen\best_checkpoint.pth"
-$Predictive = "D:\New_research\runs\downstream_detection_5cls\fasterrcnn_resnet18_predictive_clean_frozen\best_checkpoint.pth"
+$ConfigPath = Join-Path $RepoRoot "configs\paths.local.json"
+if ((-not $Dataset -or -not $BaselineCheckpoint -or -not $PredictiveCheckpoint) -and -not (Test-Path $ConfigPath)) {
+    throw "Missing configs\paths.local.json. Copy configs\paths.example.json and set local paths."
+}
+if (Test-Path $ConfigPath) {
+    $Paths = Get-Content $ConfigPath -Raw | ConvertFrom-Json
+    if (-not $Dataset) { $Dataset = $Paths.dataset }
+    if (-not $BaselineCheckpoint) { $BaselineCheckpoint = $Paths.imagenet_checkpoint }
+    if (-not $PredictiveCheckpoint) { $PredictiveCheckpoint = $Paths.predictive_checkpoint }
+}
 
-& $Python src\build_insample_demo_video.py --dataset $Dataset --output-dir $OutputDir
+& $PythonExecutable src\build_insample_demo_video.py --dataset $Dataset --output-dir $OutputDir
 if ($LASTEXITCODE -ne 0) { throw "In-sample video build failed" }
-& $Python src\compare_video_models.py --input "$OutputDir\insample_demo_mild.mp4" `
-    --baseline-checkpoint $Baseline --predictive-checkpoint $Predictive `
+& $PythonExecutable src\compare_video_models.py --input "$OutputDir\insample_demo_mild.mp4" `
+    --baseline-checkpoint $BaselineCheckpoint --predictive-checkpoint $PredictiveCheckpoint `
     --output-dir "$OutputDir\model_pk" --threshold 0.70 --batch 2 --device cuda
 if ($LASTEXITCODE -ne 0) { throw "In-sample inference failed" }
-& $Python src\render_insample_demo.py --video "$OutputDir\insample_demo_mild.mp4" `
+& $PythonExecutable src\render_insample_demo.py --video "$OutputDir\insample_demo_mild.mp4" `
     --metadata "$OutputDir\insample_metadata.json" `
     --baseline "$OutputDir\model_pk\baseline_predictions.json" `
     --predictive "$OutputDir\model_pk\predictive_predictions.json" `

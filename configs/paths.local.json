@@ -1,7 +1,0 @@
-{
-  "dataset": "D:/New_research/datasets/kitti_yolo_5cls",
-  "imagenet_checkpoint": "D:/New_research/runs/downstream_detection_5cls/fasterrcnn_resnet18_imagenet_clean_frozen/best_checkpoint.pth",
-  "predictive_checkpoint": "D:/New_research/runs/downstream_detection_5cls/fasterrcnn_resnet18_predictive_clean_frozen/best_checkpoint.pth",
-  "output_root": "D:/New_research/WeatherFeatureAlign/results/five_class_weather_eval"
-}
-

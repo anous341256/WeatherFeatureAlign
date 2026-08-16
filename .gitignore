@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .idea/
 .vscode/
+configs/paths.local.json
 
 # Large or machine-local assets stay outside the repository.
 data/*
@@ -27,3 +28,9 @@ results/insample_demo/**/baseline_predictions.json
 results/insample_demo/**/predictive_predictions.json
 results/visual_pk/**/*.mp4
 results/visual_pk/**/*.jpg
+
+# Public showcase: keep exactly one video and three representative screenshots.
+!results/visual_pk/pexels_5921059_mild/full_4way_pk.mp4
+!results/visual_pk/pexels_5921059_mild/screenshots/frame_0000_4way.jpg
+!results/visual_pk/pexels_5921059_mild/screenshots/frame_0270_4way.jpg
+!results/visual_pk/pexels_5921059_mild/screenshots/frame_0337_4way.jpg

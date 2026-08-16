@@ -1,125 +1,165 @@
 # WeatherFeatureAlign
 
-Local research repository for paired degraded-to-clean feature prediction and
-weather-robust object detection on KITTI. The repository is intentionally local
-and has no Git remote configured.
+> Predict degraded driving images toward clean visual features, then test whether
+> the aligned representation improves weather-robust object detection.
 
-## What the experiment tests
+![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C?logo=pytorch&logoColor=white)
+![Classes](https://img.shields.io/badge/KITTI-5%20classes-2F80ED)
+![Status](https://img.shields.io/badge/status-research%20prototype-F2C94C)
 
-The same KITTI frame is rendered into clean, fog, rain, and synthetic low-light
-versions. A trainable ResNet18 student processes a degraded image and predicts
-the frozen clean-teacher feature through a two-layer MLP. The learned encoder is
-then compared with an ImageNet encoder in Faster R-CNN.
+WeatherFeatureAlign compares two frozen ResNet18 encoders inside the same
+Faster R-CNN detector:
 
-This is feature alignment on synthetically paired images. It is **not** real
-day/night scene registration and it does not establish robustness to real
-night-driving data.
+- **ImageNet baseline** — standard ImageNet initialization;
+- **Predictive aligned** — an encoder pretrained to predict the clean-image
+  feature from a synthetically degraded version of the same KITTI frame.
+
+The detector architecture, five classes, training split, optimization settings,
+and evaluation code are held fixed. The intended experimental variable is the
+encoder initialization.
+
+## Visual demo
+
+The video below aligns the same 338 frames in a 2 × 2 layout:
+
+| | Baseline | Predictive aligned |
+|---|---|---|
+| **Top row** | Daylight | Daylight |
+| **Bottom row** | Synthetic mild low light | Synthetic mild low light |
+
+[![Open the complete four-panel video](results/visual_pk/pexels_5921059_mild/screenshots/frame_0000_4way.jpg)](results/visual_pk/pexels_5921059_mild/full_4way_pk.mp4)
+
+**[▶ Open the complete 338-frame comparison video](results/visual_pk/pexels_5921059_mild/full_4way_pk.mp4)**
+
+All panels use confidence threshold `0.70`. The external clip is unannotated,
+so this video is qualitative application evidence rather than an accuracy test.
+
+### Representative frames
+
+| Early | Late | Final |
+|---|---|---|
+| ![Frame 0000](results/visual_pk/pexels_5921059_mild/screenshots/frame_0000_4way.jpg) | ![Frame 0270](results/visual_pk/pexels_5921059_mild/screenshots/frame_0270_4way.jpg) | ![Frame 0337](results/visual_pk/pexels_5921059_mild/screenshots/frame_0337_4way.jpg) |
+
+At the shared display threshold, the daylight detection counts are `623`
+baseline and `665` predictive; under the synthetic-mild transform they are
+`425` and `581`. Counts are not precision or recall because this clip has no
+ground-truth boxes.
+
+## Method
+
+```mermaid
+flowchart LR
+    A[Clean KITTI frame] --> T[Frozen clean teacher]
+    B[Synthetic fog / rain / low light] --> S[Trainable ResNet18 student]
+    T --> L[Feature prediction loss]
+    S --> L
+    S --> E[Predictive aligned encoder]
+    E --> D[Frozen-encoder Faster R-CNN]
+    I[ImageNet ResNet18] --> B0[Baseline Faster R-CNN]
+    D --> C[Car / Pedestrian / Cyclist / Van / Truck]
+    B0 --> C
+```
+
+The project evaluates two related questions:
+
+1. Does degraded-to-clean feature prediction make paired features more similar?
+2. Does that representation improve downstream detection when the encoder is
+   frozen and the detector is trained under a matched protocol?
+
+## Controlled five-class results
+
+| Condition | Baseline mAP | Predictive mAP | Relative change |
+|---|---:|---:|---:|
+| Clean | 0.5354 | 0.5615 | +4.88% |
+| Fog heavy | 0.3030 | 0.3899 | +28.69% |
+| Rain heavy | 0.1788 | 0.3676 | +105.67% |
+| Low light medium | 0.0835 | 0.1769 | +111.86% |
+| Blur medium | 0.3166 | 0.3803 | +20.11% |
+| Snow medium | 0.5128 | 0.5415 | +5.59% |
+
+The large relative low-light gain starts from a weak baseline: absolute mAP is
+still only `0.1769`. These results demonstrate controlled synthetic robustness,
+not reliable real-night performance.
+
+Full reports are available in
+[`results/five_class_weather_eval`](results/five_class_weather_eval).
 
 ## Repository layout
 
-- `src/`: data generation, feature pretraining, detector training, and evaluation
-- `tools/`: reproducible launch and comparison utilities
-- `configs/`: dataset and local experiment configuration
-- `docs/`: experiment status and provenance
-- `results/`: generated evaluation reports and comparison tables
+```text
+WeatherFeatureAlign/
+├── configs/                 # Portable example and dataset configuration
+├── data/SOURCES.json        # External-video provenance
+├── docs/                    # Experiment status and limitations
+├── results/                 # Compact reports plus the single showcase video
+├── src/                     # Generation, training, evaluation, inference, rendering
+├── tests/                   # Lightweight geometry/agreement tests
+└── tools/                   # Reproducible PowerShell entry points
+```
 
-Large datasets and checkpoints remain in their existing locations under
-`D:/New_research/datasets` and `D:/New_research/runs`.
+Datasets and checkpoints are intentionally excluded from Git.
 
-## Current five-class evaluation
+## Setup
 
-The comparison uses the same five-class KITTI split, frozen ResNet18 encoder,
-Faster R-CNN architecture, seed, and weather evaluation code. The only intended
-difference is ImageNet versus degraded-to-clean predictive initialization.
-
-The completed summary is in
-`results/five_class_weather_eval/comparison.md`, with machine-readable overall
-and per-class CSV/JSON tables beside it.
-
-Run from PowerShell:
+The reference run used Python 3.10, PyTorch 2.7.1, torchvision 0.22.1,
+Albumentations 2.0.8, OpenCV 4.13, and an NVIDIA RTX 3070 Laptop GPU.
 
 ```powershell
-conda activate yolo_env
+conda create -n weather-align python=3.10 -y
+conda activate weather-align
+pip install -r requirements-eval.txt
+```
+
+Create a machine-local path configuration:
+
+```powershell
+Copy-Item configs/paths.example.json configs/paths.local.json
+```
+
+Edit `configs/paths.local.json` to point to the local KITTI five-class dataset
+and the two checkpoints. This file is ignored by Git.
+
+## Main commands
+
+Evaluate the two checkpoints across six controlled conditions:
+
+```powershell
 powershell -ExecutionPolicy Bypass -File tools/run_five_class_eval.ps1
 ```
 
-The launcher resumes at the model level: an existing valid summary JSON skips
-that model. It writes one report per model and then creates CSV, JSON, and
-Markdown comparison tables.
-
-## Environment snapshot
-
-The completed local run uses Python 3.10, PyTorch 2.7.1+cu118, torchvision
-0.22.1+cu118, torchmetrics 1.9.0, and an RTX 3070 Laptop GPU.
-
-## Video inference
-
-Single-model inference accepts an ordinary MP4 and writes frame-level JSON plus
-an annotated MP4:
+Run one detector on an arbitrary MP4:
 
 ```powershell
 python src/infer_video.py `
   --input path/to/input.mp4 `
-  --checkpoint path/to/model_best.pth `
-  --output-dir results/video_inference
+  --checkpoint path/to/best_checkpoint.pth `
+  --output-dir results/my_video
 ```
 
-Matched baseline-versus-predictive comparison:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tools/run_video_pk.ps1
-```
-
-The side-by-side video is qualitative because the downloaded night-driving
-clip has no ground-truth boxes. Accuracy claims remain tied to the labeled KITTI
-weather evaluation.
-
-## Controlled synthetic-lowlight video PK
-
-Run the complete paired-video pipeline locally:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tools/run_synthetic_lowlight_video_pk.ps1
-```
-
-It creates a temporally stable `lowlight_medium` video using the exact training
-augmentation ranges, evaluates both detectors on the daylight and degraded
-versions, renders the model comparison, and reports clean-to-lowlight detection
-retention. Retention is a consistency measure; labeled KITTI-derived mAP remains
-the accuracy measure.
-
-For a lighter, readable display profile:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tools/run_synthetic_lowlight_video_pk.ps1 `
-  -Profile demo_mild `
-  -OutputDir results/synthetic_video_pk/pexels_5921059_mild
-```
-
-`demo_mild` is deliberately outside the original training augmentation range
-and must not be reported as a matched-distribution benchmark.
-
-## In-sample application demo
-
-To generate a short, explicitly overfit demo from training-split images, with
-ground truth above and both model outputs below:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tools/run_insample_demo.ps1
-```
-
-This artifact demonstrates that the video application and visualization work.
-It is labeled `IN-SAMPLE DEMO` throughout and is not evidence of test-set or
-real-night generalization.
-
-## Complete visual PK package
-
-Render the aligned daylight/lowlight comparison from cached predictions:
+Rebuild the complete four-panel visualization after generating the prerequisite
+videos and cached predictions:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools/render_complete_visual_pk.ps1
 ```
 
-The package contains a 2x2 full-length video, separate baseline and predictive
-day-versus-lowlight videos, six full-resolution comparison screenshots, and a
-contact sheet. Every panel uses the same frames and confidence threshold.
+## Scientific scope and limitations
+
+- Weather transformations are synthetic and paired with their clean KITTI frame.
+- `demo_mild` is deliberately easier than the training `lowlight_medium`
+  distribution and exists for readable visualization.
+- Detection counts on the showcase video are not accuracy measurements.
+- In-sample artifacts remain labeled as in-sample and are not generalization
+  evidence.
+- The current result does not establish robustness to independently captured
+  night-driving video.
+
+See [`docs/EXPERIMENT_STATUS.md`](docs/EXPERIMENT_STATUS.md) for the complete
+evidence boundary and experiment history.
+
+## Data and provenance
+
+The detection data follows the KITTI object-detection format. Download and use
+KITTI under its own terms. The public demo source and license links are recorded
+in [`data/SOURCES.json`](data/SOURCES.json). Model weights are not included.

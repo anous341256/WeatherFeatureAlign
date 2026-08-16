@@ -201,15 +201,13 @@ def main() -> None:
             "lowlight_baseline": count_detections(low_baseline),
             "lowlight_predictive": count_detections(low_predictive),
         },
-        "screenshots": [str(path.resolve()) for path in screenshot_paths],
+        "screenshots": [
+            path.relative_to(args.output_dir).as_posix() for path in screenshot_paths
+        ],
         "videos": {
-            "four_way": str((args.output_dir / "full_4way_pk.mp4").resolve()),
-            "baseline_day_vs_lowlight": str(
-                (args.output_dir / "baseline_day_vs_lowlight.mp4").resolve()
-            ),
-            "predictive_day_vs_lowlight": str(
-                (args.output_dir / "predictive_day_vs_lowlight.mp4").resolve()
-            ),
+            "four_way": "full_4way_pk.mp4",
+            "baseline_day_vs_lowlight": "baseline_day_vs_lowlight.mp4",
+            "predictive_day_vs_lowlight": "predictive_day_vs_lowlight.mp4",
         },
         "limitation": "The external video is unlabeled; these are qualitative visualizations, not accuracy measurements.",
     }
