@@ -1,0 +1,50 @@
+# WeatherFeatureAlign
+
+Local research repository for paired degraded-to-clean feature prediction and
+weather-robust object detection on KITTI. The repository is intentionally local
+and has no Git remote configured.
+
+## What the experiment tests
+
+The same KITTI frame is rendered into clean, fog, rain, and synthetic low-light
+versions. A trainable ResNet18 student processes a degraded image and predicts
+the frozen clean-teacher feature through a two-layer MLP. The learned encoder is
+then compared with an ImageNet encoder in Faster R-CNN.
+
+This is feature alignment on synthetically paired images. It is **not** real
+day/night scene registration and it does not establish robustness to real
+night-driving data.
+
+## Repository layout
+
+- `src/`: data generation, feature pretraining, detector training, and evaluation
+- `tools/`: reproducible launch and comparison utilities
+- `configs/`: dataset and local experiment configuration
+- `docs/`: experiment status and provenance
+- `results/`: generated evaluation reports and comparison tables
+
+Large datasets and checkpoints remain in their existing locations under
+`D:/New_research/datasets` and `D:/New_research/runs`.
+
+## Current five-class evaluation
+
+The comparison uses the same five-class KITTI split, frozen ResNet18 encoder,
+Faster R-CNN architecture, seed, and weather evaluation code. The only intended
+difference is ImageNet versus degraded-to-clean predictive initialization.
+
+Run from PowerShell:
+
+```powershell
+conda activate yolo_env
+powershell -ExecutionPolicy Bypass -File tools/run_five_class_eval.ps1
+```
+
+The launcher resumes at the model level: an existing valid summary JSON skips
+that model. It writes one report per model and then creates CSV, JSON, and
+Markdown comparison tables.
+
+## Environment snapshot
+
+The completed local run uses Python 3.10, PyTorch 2.7.1+cu118, torchvision
+0.22.1+cu118, torchmetrics 1.9.0, and an RTX 3070 Laptop GPU.
+

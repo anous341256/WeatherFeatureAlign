@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+
+# Large or machine-local assets stay outside the repository.
+data/
+checkpoints/
+*.pth
+*.pt
+
+# Evaluation logs are reproducible and can be large.
+results/**/console.log
+
